@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/narkisiuria/TraceBaker/schema/plan.schema.json",
+  "title": "Execution Plan",
+  "type": "object",
+  "required": ["actions", "skip", "reasoning", "estimated_ms"],
+  "properties": {
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "clear_history",
+          "trim_journal",
+          "trim_syslog",
+          "kill_logger",
+          "timestomp",
+          "wipe_memory",
+          "selfremove"
+        ]
+      },
+      "description": "Ordered list of actions the Rust payload must execute."
+    },
+    "skip": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Actions deliberately skipped by the AI (e.g., due to remote logging)."
+    },
+    "reasoning": {
+      "type": "string",
+      "description": "The AI's justification for this specific plan."
+    },
+    "estimated_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Estimated execution time to ensure it fits within the FIM scan gap."
+    }
+  }
+}

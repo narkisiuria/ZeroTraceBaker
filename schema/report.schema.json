@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/narkisiuria/TraceBaker/schema/report.schema.json",
+  "title": "TraceBaker Report",
+  "type": "object",
+  "required": ["target_profile", "plan", "execution"],
+  "properties": {
+    "target_profile": {
+      "type": "object",
+      "description": "Parsed facts from the recon text dump."
+    },
+    "plan": {
+      "$ref": "plan.schema.json"
+    },
+    "execution": {
+      "type": "object",
+      "required": ["delivered", "exit_code", "duration_ms"],
+      "properties": {
+        "delivered": { "type": "boolean" },
+        "exit_code": { "type": ["integer", "null"] },
+        "duration_ms": { "type": ["integer", "null"] }
+      }
+    }
+  }
+}
