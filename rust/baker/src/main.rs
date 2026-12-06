@@ -24,6 +24,9 @@ fn main() {
     for action in &plan.actions {
         match action.as_str() {
             "selfremove" => actions::selfremove::execute(),
+            "clear_history" => actions::history::execute(),
+            "trim_syslog" => actions::logs::trim_syslog(),
+            "trim_journal" => actions::logs::trim_journal(),
             _ => println!("[!] Action '{}' not implemented yet.", action),
         }
     }
