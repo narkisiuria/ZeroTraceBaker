@@ -15,7 +15,7 @@ fn main() {
     let file_content = fs::read_to_string(plan_path).expect("Failed to read plan file");
     let plan: proto::Plan = serde_json::from_str(&file_content).expect("Failed to parse JSON");
 
-    println!("--- TRACEBAKER PAYLOAD ---");
+    println!("\n--- TRACEBAKER PAYLOAD ---");
     println!("AI Reasoning: {}", plan.reasoning);
     println!("Estimated Time: {} ms", plan.estimated_ms);
     println!("Skipped Actions: {:?}", plan.skip);
@@ -27,6 +27,8 @@ fn main() {
             "clear_history" => actions::history::execute(),
             "trim_syslog" => actions::logs::trim_syslog(),
             "trim_journal" => actions::logs::trim_journal(),
+            "timestomp" => actions::timestomp::execute(), 
+            "wipe_memory" => actions::memory::execute(),  
             _ => println!("[!] Action '{}' not implemented yet.", action),
         }
     }
