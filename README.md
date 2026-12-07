@@ -1,4 +1,4 @@
-# TraceBaker
+# ZeroTraceBaker
 
 **AI-Driven Anti-Forensic Simulation Pipeline**
 
