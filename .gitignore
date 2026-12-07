@@ -1,4 +1,5 @@
 ﻿# cub: ignored paths
+
 # Python
 __pycache__/
 *.py[cod]
@@ -7,11 +8,13 @@ venv/
 
 # Rust
 target/
-Cargo.lock
+# Note: Cargo.lock is intentionally committed for binary reproducibility
 
 # Project Data (Keep folders, ignore contents)
 plans/*.json
 reports/*.json
 !plans/.gitkeep
 !reports/.gitkeep
-*.env
+
+# Secrets
+.env
