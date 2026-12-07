@@ -15,7 +15,7 @@ TraceBaker uses a strict split architecture to minimize the on-target footprint:
 3. **The Muscle (Rust):** Runs on-target. It parses the JSON plan and executes native syscalls. It avoids spawning shell processes (no `/bin/sh` or `bash -c`), drastically reducing the footprint in process auditing logs.
 
 ## ⚡ Performance
-
+  
 During local testing, the release binary executes a full anti-forensic kill chain (wiping files, changing timestamps, zeroing memory, and self-deleting) in **~26 milliseconds**. 
 
 Because polling-based FIM (like AIDE or Wazuh) typically scans every 60 seconds, a 26ms execution window means the FIM is completely blind to the modifications.
