@@ -33,6 +33,7 @@ Because polling-based FIM (like AIDE or Wazuh) typically scans every 60 seconds,
   - `timestomp`: Uses the `utimensat` raw syscall to backdate file `atime` and `mtime` (T1070.006).
   - `wipe_memory`: Allocates and zeroes heap memory to prevent RAM scraping.
   - `selfremove`: Unlinks the payload executable from disk while running in memory.
+  - `phone_home`: tcp streams to attacker kali machine http server and gives success/failure results.
 
 ## 🛠️ Usage (Local Dev)
 
@@ -48,36 +49,41 @@ Clone the repo and set up your environment:
 # Create and activate a virtual environment
 python -m venv venv
 source venv/bin/activate  # On Windows: .\venv\Scripts\activate
-
+```
+```bash
 # Install dependencies
 pip install -r python/requirements.txt
 Create a .env file in the root directory and add your API keys (supports rotation):
-
-env
+```
+```env
 GROQ_API_KEY=your_key_here
 GROQ_API_KEY2=your_backup_key_here
+```
+
 3. Run the Pipeline
 Step 1: Generate the Plan
 
-bash
+```bash
 cd python
 python -m cub.cli
 This runs the recon, calls the AI, and writes the tactical plan to plans/plan.json.
+```
 
 Step 2: Build the Payload
 
-bash
+```bash
 cd ../rust/baker
 cargo build --release
 Step 3: Execute the Payload
-
-bash
+```
+```bash
 ./target/release/baker ../../plans/plan.json
 This parses the AI's plan and executes the Rust actions at native speed.
-
+```
 🗺️ Roadmap
 □ Delivery Module: Implement base64 piping or memfd_create to deliver the binary without touching the target's disk.
 □ Reporting Engine: Generate a final report.json detailing the AI's plan and execution success.
 □ Linux Validation: Test the syslog and auditd manipulation in a true Linux VM environment.
+
 ⚠️ Disclaimer
 This tool is for educational and defensive purposes only. It was built to understand how AI agents can be used for anti-forensic (MITRE ATT&CK T1070) techniques, and to help defenders build better detection rules. Do not use this on systems you do not own or have explicit permission to test.
