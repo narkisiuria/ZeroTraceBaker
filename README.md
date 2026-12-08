@@ -40,7 +40,7 @@ Because polling-based FIM (like AIDE or Wazuh) typically scans every 60 seconds,
 ### 1. Requirements
 * Python 3.10+
 * Rust / Cargo
-* A [Groq API Key](https://console.groq.com/)
+* Any API key. I used [Groq API Key](https://console.groq.com/)
 
 ### 2. Setup
 Clone the repo and set up your environment:
