@@ -1,10 +1,23 @@
 # ZeroTraceBaker
 
+![Python](https://img.shields.io/badge/Language-Python-yellow)
+![Rust](https://img.shields.io/badge/Language-Rust-orange)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%2F%20Linux-red)
+![AI](https://img.shields.io/badge/Core-LLM%20Planner-purple)
+![Category](https://img.shields.io/badge/Category-OpSec%20%2F%20Anti--Forensics-critical)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
 **AI-Driven Anti-Forensic Simulation Pipeline**
 
 TraceBaker is an automated OpSec framework designed to evaluate the "time gap" between periodic File Integrity Monitoring (FIM) and kernel-level auditing. 
 
 It pairs a **Python control plane** (for AI-driven reconnaissance and tactical planning) with a lightning-fast **Rust payload** (for on-target execution via raw syscalls).
+
+## 📸 Proof of Concept
+
+Below is a demonstration of the Python AI control plane and the Rust payload executing the `phone_home` action. The Rust binary connects back to the Python C2 server to report a successful execution.
+
+<img width="799" height="468" alt="poc" src="https://github.com/user-attachments/assets/750a0097-0ff0-4b91-b3c1-07f8de5eff95" />
 
 ## ⚙️ Architecture
 
