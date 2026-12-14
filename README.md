@@ -1,5 +1,12 @@
 # ZeroTraceBaker
 
+![Python](https://img.shields.io/badge/Language-Python-yellow)
+![Rust](https://img.shields.io/badge/Language-Rust-orange)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%2F%20Linux-red)
+![AI](https://img.shields.io/badge/Core-LLM%20Planner-purple)
+![Category](https://img.shields.io/badge/Category-OpSec%20%2F%20Anti--Forensics-critical)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
 **AI-Driven Anti-Forensic Simulation Pipeline**
 
 TraceBaker is an automated OpSec framework designed to evaluate the "time gap" between periodic File Integrity Monitoring (FIM) and kernel-level auditing. 
