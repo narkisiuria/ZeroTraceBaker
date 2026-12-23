@@ -7,7 +7,7 @@
 ![Category](https://img.shields.io/badge/Category-OpSec%20%2F%20Anti--Forensics-critical)
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-TraceBaker is an automated OpSec framework designed to evaluate the "time gap" between periodic File Integrity Monitoring (FIM) and kernel-level auditing. 
+ZקרםTraceBaker is an automated OpSec framework designed to evaluate the "time gap" between periodic File Integrity Monitoring (FIM) and kernel-level auditing. 
 
 It pairs a **Python control plane** (for AI-driven reconnaissance and tactical planning) with a lightning-fast **Rust payload** (for on-target execution via raw syscalls).
 
