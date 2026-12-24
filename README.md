@@ -69,6 +69,7 @@ Create a .env file in the root directory and add your API keys (supports rotatio
 ```env
 GROQ_API_KEY=your_key_here
 GROQ_API_KEY2=your_backup_key_here
+GROQ_API_KEY3=your_backup_key_here
 ```
 
 3. Run the Pipeline
